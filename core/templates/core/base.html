@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobPortal{% endblock %} | JobPortal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --light-bg: #f8fafc;
+            --card-shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+            --card-shadow-hover: 0 10px 25px rgba(0,0,0,.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: #1e293b;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: #fff !important;
+            box-shadow: 0 1px 0 rgba(0,0,0,.08);
+            padding: .75rem 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary) !important;
+        }
+        .navbar-brand span { color: var(--secondary); }
+        .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            padding: .5rem .75rem !important;
+            border-radius: .375rem;
+            transition: all .2s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary) !important; background: #eff6ff; }
+        .btn-nav-primary {
+            background: var(--primary);
+            color: #fff !important;
+            border-radius: .5rem;
+            padding: .45rem 1.1rem !important;
+        }
+        .btn-nav-primary:hover { background: var(--primary-dark); color: #fff !important; }
+
+        /* ── CARDS ── */
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: .75rem;
+            box-shadow: var(--card-shadow);
+            transition: box-shadow .2s, transform .2s;
+        }
+        .card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2px); }
+
+        /* ── JOB CARD ── */
+        .job-card .badge-type {
+            font-size: .72rem;
+            font-weight: 600;
+            padding: .3rem .7rem;
+            border-radius: 99px;
+        }
+        .job-card .company-logo {
+            width: 48px; height: 48px;
+            border-radius: .5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #7c3aed 100%);
+            color: #fff;
+            padding: 5rem 0 4rem;
+        }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.15; }
+        .hero .lead { font-size: 1.15rem; opacity: .9; }
+        .stat-pill {
+            background: rgba(255,255,255,.15);
+            border-radius: 99px;
+            padding: .4rem 1rem;
+            font-size: .85rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+        .search-bar { background: #fff; border-radius: .75rem; padding: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
+
+        /* ── STATUS BADGES ── */
+        .status-pending   { background: #fef3c7; color: #92400e; }
+        .status-reviewed  { background: #dbeafe; color: #1e40af; }
+        .status-selected  { background: #d1fae5; color: #065f46; }
+        .status-rejected  { background: #fee2e2; color: #991b1b; }
+
+        /* ── FORMS ── */
+        .auth-card { max-width: 480px; margin: 4rem auto; }
+        .form-control, .form-select {
+            border-radius: .5rem;
+            border: 1px solid #cbd5e1;
+            padding: .6rem .9rem;
+            font-size: .93rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+        /* ── BUTTONS ── */
+        .btn { border-radius: .5rem; font-weight: 500; }
+        .btn-primary { background: var(--primary); border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+        /* ── FOOTER ── */
+        footer { background: #0f172a; color: #94a3b8; padding: 2.5rem 0; margin-top: 4rem; }
+        footer a { color: #94a3b8; text-decoration: none; }
+        footer a:hover { color: #fff; }
+
+        /* ── DASHBOARD SIDEBAR ── */
+        .dashboard-sidebar {
+            min-height: calc(100vh - 70px);
+            background: #fff;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.5rem 0;
+        }
+        .sidebar-link {
+            display: flex; align-items: center; gap: .6rem;
+            padding: .65rem 1.25rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all .15s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            color: var(--primary);
+            background: #eff6ff;
+            border-left-color: var(--primary);
+        }
+
+        /* ── ALERTS ── */
+        .alert { border-radius: .6rem; border: none; font-weight: 500; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="bi bi-briefcase-fill me-1"></i>Job<span>Portal</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto ms-3">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                       href="{% url 'home' %}"><i class="bi bi-house me-1"></i>Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'job_list' %}active{% endif %}"
+                       href="{% url 'job_list' %}"><i class="bi bi-search me-1"></i>Jobs</a>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link {% if 'dashboard' in request.resolver_match.url_name %}active{% endif %}"
+                       href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <ul class="navbar-nav align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
+                           data-bs-toggle="dropdown">
+                            <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);
+                                 display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;">
+                                {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+                            </div>
+                            {{ user.first_name|default:user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item" href="{% url 'profile' %}">
+                                <i class="bi bi-person me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'dashboard' %}">
+                                <i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                            {% if user.is_staff %}
+                            <li><a class="dropdown-item" href="/admin/">
+                                <i class="bi bi-shield-lock me-2"></i>Admin Panel</a></li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-nav-primary" href="{% url 'register' %}">Get Started</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ── MESSAGES ── -->
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {% if message.tags == 'success' %}<i class="bi bi-check-circle me-2"></i>
+        {% elif message.tags == 'error' or message.tags == 'danger' %}<i class="bi bi-exclamation-circle me-2"></i>
+        {% elif message.tags == 'warning' %}<i class="bi bi-exclamation-triangle me-2"></i>
+        {% else %}<i class="bi bi-info-circle me-2"></i>{% endif %}
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- ── MAIN CONTENT ── -->
+{% block content %}{% endblock %}
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5 class="text-white fw-bold"><i class="bi bi-briefcase-fill me-2"></i>JobPortal</h5>
+                <p class="small">Connecting talent with opportunity. Find your dream job or the perfect candidate.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6 class="text-white">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'job_list' %}">Browse Jobs</a></li>
+                    <li><a href="{% url 'register' %}">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6 class="text-white">For Employers</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'register' %}">Post a Job</a></li>
+                    <li><a href="{% url 'login' %}">Recruiter Login</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr style="border-color:#334155">
+        <p class="text-center small mb-0">© 2025 JobPortal. Built with Django & Bootstrap.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
